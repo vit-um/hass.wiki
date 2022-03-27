@@ -1,3 +1,1 @@
-
-***
-> Welcome to the hass wiki!
+Welcome to the hass wiki!
