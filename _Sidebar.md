@@ -15,5 +15,3 @@
 - Zigbee2mqtt
 - ESPHome 
 - Samba share
-
-_Остання актуалізація даних 28.03.2022р_ 
