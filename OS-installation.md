@@ -16,4 +16,7 @@
 ![Options](https://github.com/vit-um/hass/blob/main/img/adv_options.jpg)  
 9. Натискаємо `WRITE` та чекаємо доки завершиться процес запису образу та перевірка коректності його запису на SD-карту:  
 ![WRITE](https://github.com/vit-um/hass/blob/main/img/write_verify.jpg) 
-10. Доки триває процес запису скачаємо та встановимо [SSH-клієнт](https://www.putty.org/) для для віддаленого подальшого налаштування Raspberry Pi.
+10. Доки триває процес запису скачаємо та встановимо [PuTTY](https://www.putty.org/), зручний SSH-клієнт для подальшого налаштування Raspberry Pi.
+11. Про вдале завершення процесу створення завантажувального носія (SD-карти) свідчить наступе вікно Raspberry Pi Imager:
+![Done](https://github.com/vit-um/hass/blob/main/img/The_end.jpg) 
+12. Видаляємо карту з кардридера та встановлюємо її у слот Raspberry Pi.
