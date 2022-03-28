@@ -7,3 +7,4 @@
 2. За [посиланням](https://downloads.raspberrypi.org/raspios_arm64/images/) знаходимо образ останньої версії 64х RaspiOS. 
 3. Качаємо найбільший за розміром, у даному випадку з теки: `raspios_arm64-2022-01-28`, файл образу `2022-01-28-raspios-bullseye-arm64.zip`  
 4. Встановлюємо на комп'ютер `Raspberry Pi Imager`та запускаємо програму:
+![Raspberry Pi Imager](/img/Imager.jpg)
