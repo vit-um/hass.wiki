@@ -1,4 +1,4 @@
-# Детальна інструкція з налаштування Home Assistant**
+# Детальна інструкція з налаштування Home Assistant
 > Апаратна платформа: 
 - Плата міні-комп'ютера Raspberry Pi 3 Model B
 - Broadcom BCM2837 ARM Cortex-A53 64-бітний процесор Quad-Core SoC
