@@ -14,7 +14,7 @@
     `pip install intelhex`
 8. The script will try to auto-detect whether your firmware is a raw binary or an Intel Hex by using [python-magic](https://pypi.python.org/pypi/python-magic). You can install it by running pip install python-magic. Please bear in mind that installation of python-magic may have additional dependencies, depending [on your OS](https://github.com/ahupp/python-magic#dependencies):  
     `pip install python-magic'   
-9. Зажать кнопки RESET (RST) и FLASH (BSL), отпускаете RESET, затем отпускаете FLASH.
-или
-Зажать кнопку FLASH (BSL), вставить стик в USB, отпустить FLASH.
-python cc2538-bsl.py -p COM3 -ewv znp_CC2652P.hex
+9. Зажать кнопки RESET (RST) и FLASH (BSL), отпускаете RESET, затем отпускаете FLASH   
+  или  
+Зажать кнопку FLASH (BSL), вставить стик в USB, отпустить FLASH.   
+python cc2538-bsl.py -p COM3 -ewv znp_CC2652P_E72_20220217.hex
