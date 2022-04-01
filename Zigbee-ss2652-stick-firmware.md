@@ -4,5 +4,17 @@
 `Python 3.10.2`
 2. Качаємо прошивальник з репозиторію [cc2538-bsl.py](https://github.com/JelmerT/cc2538-bsl)  
 3. Прошивка znp_CC1352P_E72_20220301.hex від [egony](https://github.com/egony/cc2652p_E72-2G4M20S1E) виявилась нестабільною, стік не завжди бачив пристрої, якість лінка 0. Тому спробуємо замінити прошивку іншу: `znp_CC2652P_E72_20220217.hex`  
-4. Маємо стік ревізії 1.5:
+4. Маємо стік ревізії 1.5 та інструкцію з [прошивки](https://github.com/egony/cc2652p_E72-2G4M20S1E/wiki/Flashing):
 ![Stick](https://github.com/vit-um/hass/blob/main/img/Stick.jpg)  
+5. Встановлюємо програму для роботи з серійним портом:  
+     `pip install pyserial`
+6. Оновлюємо:
+    `python -m pip install --upgrade pip`   
+7. If you want to be able to program your device from an Intel Hex file, you will need to install the IntelHex [package](https://pypi.python.org/pypi/IntelHex):   
+    `pip install intelhex`
+8. The script will try to auto-detect whether your firmware is a raw binary or an Intel Hex by using [python-magic](https://pypi.python.org/pypi/python-magic). You can install it by running pip install python-magic. Please bear in mind that installation of python-magic may have additional dependencies, depending [on your OS](https://github.com/ahupp/python-magic#dependencies):  
+    `pip install python-magic'   
+9. Зажать кнопки RESET (RST) и FLASH (BSL), отпускаете RESET, затем отпускаете FLASH.
+или
+Зажать кнопку FLASH (BSL), вставить стик в USB, отпустить FLASH.
+python cc2538-bsl.py -p COM3 -ewv znp_CC2652P.hex
