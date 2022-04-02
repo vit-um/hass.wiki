@@ -23,9 +23,25 @@
     `pip install python-magic'   
 
 ## Підготовка необхідного ПО (варіант 2)
-1. Качаємо за [інструкцію](https://github.com/egony/cc2652p_E72-2G4M20S1E/wiki/Flashing) або [тут](https://github.com/vit-um/hass/raw/main/cc2562/cc2538-bsl_x64.zip) exe-файл для платформи Windows 10.
+1. Качаємо за [інструкцію](https://github.com/egony/cc2652p_E72-2G4M20S1E/wiki/Flashing) або [тут](https://github.com/vit-um/hass/raw/main/cc2562/cc2538-bsl_x64.zip) exe-файл для платформи Windows 10.  
 
-9. Зажать кнопки RESET (RST) и FLASH (BSL), отпускаете RESET, затем отпускаете FLASH   
-  или  
-Зажать кнопку FLASH (BSL), вставить стик в USB, отпустить FLASH.   
-python cc2538-bsl.py -p COM3 -ewv znp_CC2652P_E72_20220217.hex
+## Прошивка
+1. Затиснути кнопки RESET (RST) и FLASH (BSL), відпустити RESET, після чого відпустити FLASH   
+  або  
+Затиснути кнопку FLASH (BSL), вставити стік в USB, відпустити FLASH. 
+2. Відкрити **Панель керування - Диспетчер пристроїв - Порти**, та запам'ятовуємо номер порту, що був наданий системою для підключення стіку:  
+![Port](https://github.com/vit-um/hass/blob/main/img/port_com3.jpg) 
+3. З командного рядка запускаємо прошивальник з параметрами, вказуючи визначений в п.2 номер порту:
+ `./python cc2538-bsl.py -p COM3 -ewv znp_CC2652P_E72_20220217.hex`
+4. Результат вдалої прошивки виглядає приблизно так:  
+![Flashing](https://github.com/vit-um/hass/blob/main/img/Flashing.jpg) 
+
+## Очищення пам'яті координатора
+
+1. Очищення пам'яті координатора виконуємо скриптом [zStackEraseAllNvMem.js](), який зазвичай знаходиться в теці  
+    `/opt/zigbee2mqtt/scripts`
+
+2. Командний рядок буде виглядати наступним чином:  
+   `node zStackEraseAllNvMem.js /dev/ttyUSB0`
+
+3. Після очистки перетикнути координатор в USB або натиснути RESET.
