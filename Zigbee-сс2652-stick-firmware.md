@@ -3,26 +3,28 @@
 ![Stick](https://github.com/vit-um/hass/blob/main/img/Stick.jpg)  
 2. Наявна прошивка znp_CC1352P_E72_20220301.hex від [egony](https://github.com/egony/cc2652p_E72-2G4M20S1E) виявилась нестабільною, стік не завжди бачить пристрої, якість лінка з частиною пристроїв - 0. Мапа мережі виглядає наступним чином. Зліва як має бути, справа що сталося після зміни координатора та прошивки:
 ![zig_bee](https://github.com/vit-um/hass/blob/main/img/zig_bee_old.jpg)  
-3. До початку роботи версію прошивки бачимо таку:     
+3. До початку роботи версію прошивки визначаємо за датою:     
 ![Stick](https://github.com/vit-um/hass/blob/main/img/stick_version.jpg)  
-4. Далі по тексу буде описано як буде змінено прошивку на наступну:   
+4. Далі по тексту буде викладено як я змінював прошивку на наступну:   
     `znp_CC2652P_E72_20220217.hex`. 
 
-
-## Встановлення необхідного ПО
+## Встановлення необхідного ПО (варіант 1)
 1. Завантажуємо та встановлюємо останню версію [python](https://www.python.org/downloads/):  
 `$ python --version`
 `Python 3.10.2`
 2. Качаємо прошивальник з репозиторію [cc2538-bsl.py](https://github.com/JelmerT/cc2538-bsl)  
-
-5. Встановлюємо програму для роботи з серійним портом:  
+3. Встановлюємо програму для роботи з серійним портом:  
      `pip install pyserial`
-6. Оновлюємо:
+4. Оновлюємо:
     `python -m pip install --upgrade pip`   
-7. If you want to be able to program your device from an Intel Hex file, you will need to install the IntelHex [package](https://pypi.python.org/pypi/IntelHex):   
+5. If you want to be able to program your device from an Intel Hex file, you will need to install the IntelHex [package](https://pypi.python.org/pypi/IntelHex):   
     `pip install intelhex`
-8. The script will try to auto-detect whether your firmware is a raw binary or an Intel Hex by using [python-magic](https://pypi.python.org/pypi/python-magic). You can install it by running pip install python-magic. Please bear in mind that installation of python-magic may have additional dependencies, depending [on your OS](https://github.com/ahupp/python-magic#dependencies):  
+6. The script will try to auto-detect whether your firmware is a raw binary or an Intel Hex by using [python-magic](https://pypi.python.org/pypi/python-magic). You can install it by running pip install python-magic. Please bear in mind that installation of python-magic may have additional dependencies, depending [on your OS](https://github.com/ahupp/python-magic#dependencies):  
     `pip install python-magic'   
+
+## Підготовка необхідного ПО (варіант 2)
+1. Качаємо за [інструкцію](https://github.com/egony/cc2652p_E72-2G4M20S1E/wiki/Flashing) або [тут](https://github.com/vit-um/hass/raw/main/cc2562/cc2538-bsl_x64.zip) exe-файл для платформи Windows 10.
+
 9. Зажать кнопки RESET (RST) и FLASH (BSL), отпускаете RESET, затем отпускаете FLASH   
   или  
 Зажать кнопку FLASH (BSL), вставить стик в USB, отпустить FLASH.   
