@@ -38,7 +38,7 @@
 
 ## Очищення пам'яті координатора
 
-1. Очищення пам'яті координатора виконуємо скриптом [zStackEraseAllNvMem.js](), який зазвичай знаходиться в теці  
+1. Очищення пам'яті координатора виконуємо скриптом [zStackEraseAllNvMem.js](https://github.com/Koenkk/zigbee2mqtt/blob/dev/scripts/zStackEraseAllNvMem.js), який зазвичай знаходиться в теці  
     `/opt/zigbee2mqtt/scripts`
 
 2. Командний рядок буде виглядати наступним чином:  
