@@ -7,7 +7,6 @@
 [Zigbee сс2652 stick firmware](Zigbee-сс2652-stick-firmware)  
 
 
-
 ## Апаратна платформа: 
 - Плата міні-комп'ютера Raspberry Pi 3 Model B
 - Broadcom BCM2837 ARM Cortex-A53 64-бітний процесор Quad-Core SoC
