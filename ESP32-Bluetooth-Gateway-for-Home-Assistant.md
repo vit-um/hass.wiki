@@ -124,7 +124,7 @@ sensor:
     battery_level:
       name: "Mi Motion Sensor Battery Level"
 web_server:
-  port: 80``` 
+  port: 80 ```  
 
 4. Перезавантажуємо модуль по живленню, та заходимо в меню `Install`  
 ![esp32](.img/ESPHome12.jpg)
