@@ -75,7 +75,8 @@
 ![esp32](.img/ESPHome11.jpg)
 
 4. Щоб отримати доступ до ESP32 через вбудований веб-сервер, необхідно дозволити його в конфігураційному файлі:  
-```esphome:
+```  
+esphome:
   name: esphome-web-9a6a08
 esp32:
   board: esp32dev
@@ -124,7 +125,8 @@ sensor:
     battery_level:
       name: "Mi Motion Sensor Battery Level"
 web_server:
-  port: 80 ```  
+  port: 80 
+```  
 
 4. Перезавантажуємо модуль по живленню, та заходимо в меню `Install`  
 ![esp32](.img/ESPHome12.jpg)
