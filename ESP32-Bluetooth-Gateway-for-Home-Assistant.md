@@ -93,13 +93,13 @@ wifi:
 # Enable fallback hotspot (captive portal) in case wifi connection fails
   ap:
     ssid: "Esphome-Web-9A6A08"
-    password: "AujfXG1JbQSh"
+    password: "AujfXG1XXXXX"
 captive_portal:
 # Example configuration entry
 esp32_ble_tracker:
 xiaomi_rtcgq02lm:
   - id: motion_one
-    mac_address: 54:EF:44:E6:C6:79
+    mac_address: 54:EF:44:XX:XX:XX
     bindkey: fe39106baeedb7c801e3d63c4396f97e
 binary_sensor:
   - platform: xiaomi_rtcgq02lm
@@ -111,14 +111,14 @@ binary_sensor:
     button:
       name: "Mi Motion Sensor Button"
   - platform: ble_presence
-    mac_address: D2:95:D3:06:09:0C
+    mac_address: D2:95:D3:XX:XX:XX
     name: "VIT Mi Smart Band 4"
   - platform: ble_presence
-    mac_address: CB:DB:90:6A:82:D3
+    mac_address: CB:DB:90:XX:XX:XX
     name: "Lena Mi Smart Band 5"
 sensor:
   - platform: ble_rssi
-    mac_address: D2:95:D3:06:09:0C
+    mac_address: D2:95:D3:XX:XX:XX
     name: "VIT Mi Smart Band4 RSSI value"
   - platform: xiaomi_rtcgq02lm
     id: motion_one
