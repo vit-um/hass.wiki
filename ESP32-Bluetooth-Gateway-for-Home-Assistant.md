@@ -74,6 +74,58 @@
 3. Якщо все гаразд та модуль ONLINE, раджу зробити для нього статичну адресу. Для цього переходимо в редагування конфігурації `EDIT` та прописуємо не залучену IP адресу в розділі `wifi:` з вільних, або як робимо прив'язку до MAC-адреси на вашому маршрутизаторі. В цей же файл додаємо, наприклад конфігурацію [ESP32 Bluetooth Low Energy Tracker](https://esphome.io/components/esp32_ble_tracker.html) або будь якого [датчика](https://esphome.io/components/sensor/xiaomi_ble.html#obtaining-the-bindkey), що потрібно приєднати до системи   
 ![esp32](.img/ESPHome11.jpg)
 
+4. Щоб отримати доступ до ESP32 через вбудований веб-сервер, необхідно дозволити його в конфігураційному файлі:  
+```esphome:
+  name: esphome-web-9a6a08
+esp32:
+  board: esp32dev
+  framework:
+    type: arduino
+# Enable logging
+logger:
+# Enable Home Assistant API
+api:
+ota:
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+# Enable fallback hotspot (captive portal) in case wifi connection fails
+  ap:
+    ssid: "Esphome-Web-9A6A08"
+    password: "AujfXG1JbQSh"
+captive_portal:
+# Example configuration entry
+esp32_ble_tracker:
+xiaomi_rtcgq02lm:
+  - id: motion_one
+    mac_address: 54:EF:44:E6:C6:79
+    bindkey: fe39106baeedb7c801e3d63c4396f97e
+binary_sensor:
+  - platform: xiaomi_rtcgq02lm
+    id: motion_one
+    motion:
+      name: "Mi Motion"
+    light:
+      name: "Mi Motion Sensor Light"
+    button:
+      name: "Mi Motion Sensor Button"
+  - platform: ble_presence
+    mac_address: D2:95:D3:06:09:0C
+    name: "VIT Mi Smart Band 4"
+  - platform: ble_presence
+    mac_address: CB:DB:90:6A:82:D3
+    name: "Lena Mi Smart Band 5"
+sensor:
+  - platform: ble_rssi
+    mac_address: D2:95:D3:06:09:0C
+    name: "VIT Mi Smart Band4 RSSI value"
+  - platform: xiaomi_rtcgq02lm
+    id: motion_one
+    battery_level:
+      name: "Mi Motion Sensor Battery Level"
+web_server:
+  port: 80``` 
+
 4. Перезавантажуємо модуль по живленню, та заходимо в меню `Install`  
 ![esp32](.img/ESPHome12.jpg)
 
@@ -83,3 +135,5 @@
 6. Досить тривалий час чекаємо завершення процесу компіляції кода на встановлення його на модуль:  
 ![esp32](.img/ESPHome13.jpg)  
 
+Зайшовши на веб-сервер ESP32, побачимо результат завантаження скомпільованої програми за нашою новою конфігурацією:  
+![esp32](.img/ESPHome14.jpg)
