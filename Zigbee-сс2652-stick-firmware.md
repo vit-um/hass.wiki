@@ -7,7 +7,7 @@
 ![Stick](https://github.com/vit-um/hass/blob/main/img/stick_version.jpg)  
 4. Далі по тексту буде викладено як я змінював прошивку на наступну:   
     `znp_CC2652P_E72_sdk_5_10_00_48_20210813.hex`   
-Виявилось, що [це](https://github.com/vit-um/hass/tree/main/.cc2562/znp_CC2652P_E72_20210813.zip) остання стабільна прошивка що працює в моїй мережі  
+Виявилось, що [це](https://github.com/vit-um/hass/tree/main/cc2562/znp_CC2652P_E72_20210813.zip) остання стабільна прошивка що працює в моїй мережі  
 
 ## Встановлення необхідного ПО (варіант 1)
 1. Завантажуємо та встановлюємо останню версію [python](https://www.python.org/downloads/):  
