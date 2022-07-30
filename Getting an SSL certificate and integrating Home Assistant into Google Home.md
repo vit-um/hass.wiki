@@ -36,10 +36,10 @@ SSL-сертифікат нам потрібен для доступу до Home
 ![ssl](.img/nat3.jpg)  
 ![ssl](.img/nat4.jpg)    
 
-4. Встановимо офіційний аддон (доповнення) Let's encrypt
-- Його Ви знайдете в списку Add-on Store: 
+4. Встановимо офіційний аддон (доповнення) Let's encrypt  
+- Його Ви знайдете в списку Add-on Store:  
 ![ssl](.img/addon_add.jpg) 
-- Після встановлення перейдіть у вкладку "Конфігурація", три крапки, "Редагувати в YAML" та зробіть наступні налаштунки:  
+- Після встановлення перейдіть у вкладку "Конфігурація", три крапки, "Редагувати в YAML" та зробіть наступні налаштунки:   
 ```yaml
 domains:
   - vash.net.ua
@@ -76,3 +76,83 @@ customize:
 ![ssl](.img/nginx-log.jpg)  
 - Тепер Ваш Home Assistan має відкриватись з Інтернет без вказівки номеру порту просто за адресою `https://vash.net.ua`
 - В локальній мережі Home Assistant при цьому залишається доступним за адресою http://192.168.0.33:8123, але порт і http тут вказувати обов’язково.
+
+##  Інтеграція приладів Home Assistant у Google Home
+1. Перш за все велика подяка автору [відео на YouTube](https://youtu.be/RqGi_GI0ltU)  
+2. Відкриваємо під обраним обліковим записом [Actions on Google](https://console.actions.google.com/) - це платформа для розробників розширень Google Assistant.  
+![actions](.img/action_console.jpg)   
+3. Створюємо новий проект "New Project"  
+![actions](.img/new_project.jpg)  
+- Обираємо "Smart Home" та натискаємо "Smart Building"  
+![actions](.img/ha_newpr.jpg)  
+- Коли перша сторінка нашого проекту буде побудована натискаємо "Name your Smart Home action"  
+![actions](.img/ha-name.jpg)  
+- Обираємо назву дії та натискаємо "Save"  
+![actions](.img/ha_name2.jpg)
+- В боковій панелі переходимо в меню "Actions" де обираємо адресу серверу HA (https://vash.net.ua/api/google_assistant), після чого натискаємо "Save"  
+![actions](.img/ha_actions.jpg)  
+- В боковій панелі переходимо в меню "Account linking" та уважно заповнюємо наступні поля:  
+![actions](.img/ha-account.jpg)  
+- В `Client ID issued by your Actions to Google` вписуємо https://oauth-redirect.googleusercontent.com/r/ID, де після останнього слешу замість `ID` підставляємо частину URL адреси з відкритого вікна (див. малюнок вище)  
+- В `Client secret` вписуємо вигаданий секретний код  
+- В поле `Authorization URL` вписуємо https://vash.net.ua/auth/authorize  
+- І на решті в поле `Token URL` вписуємо  
+- Тиснемо "Next" та переходимо на другий крок, тут все залишаємо за умовчуванням, натиснувши "Next"   
+![actions](.img/ha_account-next.jpg)
+- Переходимо до третього кроку, де заповнюємо список дозволів, з якими користувач повинен погодитися, щоб використовувати ваш сервіс, останній рядок залишаємо порожнім  
+![actions](.img/ha_accounnt_scopes.jpg)  
+- Натискаємо "Next" та "Save" 
+- Праворуч вгорі з'явиться кнопка "Test" - натискаємо та чекаємо перевірку. В решті маємо отримати наступний вигляд вікна:
+![actions](.img/ha_account_test.jpg)   
+
+4. Відкриваємо в новій вкладці хмарну платформу [Google Cloud](https://console.cloud.google.com/)  
+![cloud](.img/gcloud_platform.jpg)  
+- Обираємо вгорі щойно створений проект home-assistant  
+![cloud](.img/gcloud_select.jpg)  
+- Тиснемо в горі три рисочки щоб відкрити бокове меню та обираємо пункт "Credentials"  
+![cloud](.img/gcloud_credentials.jpg) 
+- Створюємо облікові дані, перейшовши по шляху "+ CREATE CREDENTIALS" -> "Service accout"  
+![cloud](.img/gcloud_serv_acc.jpg)  
+- На першому кроці вказуємо назву облікового запису, та створюємо його натиснувши "CREATE AND CONTINUE":  
+![cloud](.img/gcloud_sa_1.jpg)
+- На другому кроці створюємо токен, для чого шукаємо наступне меню:  
+![cloud](.img/gcloud_sa_2.jpg)  
+- Обираємо та натискаємо "CONTINUE", залишивши усі інші поля за умовчуванням   
+- Третій крок пропускаємо натиснувши "DONE" та бачимо створені облікові записи:  
+![cloud](.img/gcloud_sa_3.jpg)  
+- Натискаємо пензлика для редагування створеного облікового запису homeassistant, та додаємо новий ключ у форматі JSON   
+![cloud](.img/gcloud_add_key.jpg)  
+- Зберігаємо створений файл у себе на комп'ютері, та тиснемо "CLOSE"  
+- Вгорі пишемо у рядок пошуку: `homegraph` та відкриваємо меню "HomeGraph API"  
+![cloud](.img/gcloud_homegraph.jpg)  
+- Дозволяємо використання послуги кнопкою "ENABLE"  
+![cloud](.img/gcloud_homegraph_en.jpg)  
+
+5. Налаштування Home Assistant 
+- Вносимо зміни в конфігураційний файл `configuration.yaml`  
+```yaml
+google_assistant:
+    project_id: home-assistant-c9053 # це частина URL, названа як ID, див. в п.3 де його взяти
+    service_account: !include home-assistant-service-account.json # файл що ми зберегли в п.4, перенесіть його в ту ж саму теку, де знаходиться configuration.yaml
+    report_state: true
+```
+- перевіряємо конфігурацію та парезавантажуємо Home Assistant 
+
+6. Переходимо на смартфон та запускаємо додаток "Home" 
+- Заходимо під тим же обліковим записом, що виконувались попередні налаштування  
+![android](.img/android-1.jpg) 
+- Натискаємо зліва вгорі '+'  
+![android](.img/android-2.jpg)
+- Заходимо в меню "Налаштувати пристрій"  
+![android](.img/android-5.jpg)   
+- Переходимо за посиланням 'Працює з Google'  
+![android](.img/android-3.jpg) 
+- Шукаємо наш застосунок "[test] Home Assistant" по ключу `home`, наприклад  
+![android](.img/android-4.jpg)  
+- Після встановлення зв'язку на наступному екрані, тиснемо "Продовжити"  
+![android](.img/android-6.jpg) 
+- Переходимо в застосунок "Home" та насолоджуємось можливістю керування в ньому сутностями з Home Assistant  
+![android](.img/android-7.jpg)  
+- Тепер залишається в застосунку "Home" видалити зайві сутності, та перекласти все на англійську мову для зручного голосового керування Розумним Будинком через Гугл Колонку.   
+
+
