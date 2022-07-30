@@ -95,8 +95,8 @@ customize:
 ![actions](.img/ha-account.jpg)  
 - В `Client ID issued by your Actions to Google` вписуємо https://oauth-redirect.googleusercontent.com/r/ID, де після останнього слешу замість `ID` підставляємо частину URL адреси з відкритого вікна (див. малюнок вище)  
 - В `Client secret` вписуємо вигаданий секретний код  
-- В поле `Authorization URL` вписуємо https://vash.net.ua/auth/authorize  
-- І на решті в поле `Token URL` вписуємо  
+- В поле `Authorization URL` вписуємо https://vash.net.ua/auth/authorize   
+- І на решті в поле `Token URL` вписуємо https://vash.net.ua/auth/token  
 - Тиснемо "Next" та переходимо на другий крок, тут все залишаємо за умовчуванням, натиснувши "Next"   
 ![actions](.img/ha_account-next.jpg)
 - Переходимо до третього кроку, де заповнюємо список дозволів, з якими користувач повинен погодитися, щоб використовувати ваш сервіс, останній рядок залишаємо порожнім  
