@@ -75,7 +75,7 @@ bash-5.1# pwd
 - Та дивимось її склад:  
 
 ```
-bash-5.1# ls -all
+bash-5.1# ls -al
 
 total 156
 drwxr-xr-x    5 root     root          4096 Aug  3 21:55 .
@@ -90,3 +90,49 @@ drwxr-xr-x    3 root     root          4096 Aug  3 21:55 lib
 -rw-r--r--    1 root     root          1646 Aug  3 21:55 package.json
 ```
 
+- Тепер щоб дізнатись чи були оновлення софта до потрібної нам версії, в даному випадку в теці 'zigbee-herdsman-converters' скористаємось однією з команд `cat`, `less`, `head -n 20`:  
+
+``` 
+bash-5.1# head -n 20 CHANGELOG.md
+# Changelog
+
+## [15.52.0](https://github.com/Koenkk/zigbee-herdsman-converters/compare/v15.51.0...v15.52.0) (2023-08-03)
+
+
+### Features
+
+* Add `led_in_dark` fromZigbee converter for Legrand + Bticino devices ([#6032](https://github.com/Koenkk/zigbee-herdsman-converters/issues/6032)) ([88f17a5](https://github.com/Koenkk/zigbee-herdsman-converters/commit/88f17a5c133e19e7dfd938b3c2fe035afdb37e63))
+* **add:** 84845506 ([#6035](https://github.com/Koenkk/zigbee-herdsman-converters/issues/6035)) ([e4df600](https://github.com/Koenkk/zigbee-herdsman-converters/commit/e4df6009ba9659c94cfdbee92a3d0edfd97f3e10))
+* **add:** GW-Z-0010 ([#6037](https://github.com/Koenkk/zigbee-herdsman-converters/issues/6037)) ([4b94f1b](https://github.com/Koenkk/zigbee-herdsman-converters/commit/4b94f1be8efc24d847ff3aeffa8e9e7886867818))
+* **add:** IH012-RT02 ([#6041](https://github.com/Koenkk/zigbee-herdsman-converters/issues/6041)) ([98a1fb1](https://github.com/Koenkk/zigbee-herdsman-converters/commit/98a1fb137ead6f285a9405b8cd0c817b2e8aa943))
+* **add:** TS0225 ([#6036](https://github.com/Koenkk/zigbee-herdsman-converters/issues/6036)) ([d64badb](https://github.com/Koenkk/zigbee-herdsman-converters/commit/d64badbd46fe0b55d470281beecee0b747d011da))
+
+
+### Bug Fixes
+
+* **detect:** Detect `_TZ3210_cieijuw1` as Nous P3Z. https://github.com/Koenkk/zigbee2mqtt/issues/18512 ([d62667b](https://github.com/Koenkk/zigbee-herdsman-converters/commit/d62667b21eadcc1355fe774ad691850263158ebd))
+* Fix Lixee tempo tarf & review RP state ([#6038](https://github.com/Koenkk/zigbee-herdsman-converters/issues/6038)) ([4ca7f57](https://github.com/Koenkk/zigbee-herdsman-converters/commit/4ca7f570ee30d0f400f3b01de57852cfe941a138))
+* Fix TuYa TS0201 `_TZ3210_ncw88jfq` humidity off by a factor of 10. https://github.com/Koenkk/zigbee2mqtt/issues/18513 ([30c5bfa](https://github.com/Koenkk/zigbee-herdsman-converters/commit/30c5bfaf2138beb1d141c0315c0aa738c0cc6726))
+* **ignore:** Support color for Philips 8719514419278. https://github.com/Koenkk/zigbee2mqtt/issues/18465 ([5b2de68](https://github.com/Koenkk/zigbee-herdsman-converters/commit/5b2de684d63052eab559ce18660a90e59db25b81))
+``` 
+
+- Щоб дізнатись чи підключена до контейнера, наприклад тека 'config' основної системи, скористаємось наступною командою:  
+```
+bash-5.1# mount | grep config
+/dev/root on /config type ext4 (rw,noatime) 
+```
+- Заходимо в знайдену теку `cd /config` та вуаля, на екрані склад основної конфігураційної теки НА:  
+```
+bash-5.1# ls -lXh
+total 940M
+drwxr-xr-x    4 root     root        4.0K Jun 21 23:01 blueprints
+drwxr-xr-x    2 root     root        4.0K Jun 26 00:12 packages
+drwxr-xr-x    3 root     root        4.0K Jun 24 12:03 themes
+drwxr-xr-x    2 root     root        4.0K Jul  2 17:31 tts
+drwxr-xr-x    3 root     root        4.0K Aug  5 13:39 zigbee2mqtt
+-rw-r--r--    1 root     root      919.7M Aug  5 13:53 home-assistant_v2.db
+-rw-r--r--    1 root     root      420.7K Aug  5 13:50 home-assistant.log
+-rw-r--r--    1 root     root        3.0K Jul  5 00:04 configuration.yaml
+-rw-r--r--    1 root     root       69.7K Jul  4 23:51 scenes.yaml
+-rw-r--r--    1 root     root         381 Sep 27  2022 secrets.yaml
+```
