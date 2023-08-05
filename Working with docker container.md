@@ -59,7 +59,7 @@ Deleted: sha256:df2aff5157ade7d5082ded8abbf1a5beeb1277f13dddef251199b7f7e1b6d791
 Deleted: sha256:b6cf354b2ec6a811921158fc66181f06a1f389621cb939abcba122211fd6bb06
 Deleted: sha256:1b577a8fb8ce25023a0ec0a17a6dc3d6aa9cca989f75457800cb55179ee2e834
 ```  
-4. Перегляд вмісту контейнера.
+## Перегляд вмісту контейнера.
 - Заходимо всередину потрібного нам контейнера командою:
 ```
 $ docker exec -it 28901fbbcb8b /bin/bash
